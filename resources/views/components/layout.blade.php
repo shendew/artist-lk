@@ -35,7 +35,7 @@
 
         </header>
     </nav>
-    <div class="w-2/3 align-center m-auto">
+    <div class="w-2/3 h-full align-center m-auto">
         {{ $slot }}
     </div>
 </body>

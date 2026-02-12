@@ -14,7 +14,7 @@ class ArtistController extends Controller
     public function index()
     {
         
-        $artists=Artist::all();
+        $artists=Artist::orderBy('created_at','desc')->paginate(15);
         return view('dashboard',['artists'=>$artists]);
     
     }
@@ -53,7 +53,8 @@ class ArtistController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $artist=Artist::findOrFail($id);
+        return view('artist.view',['artist'=>$artist]);
     }
 
     /**
@@ -75,8 +76,9 @@ class ArtistController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function delete(Artist $artist)
     {
-        //
+        $artist->delete();
+        return redirect()->route('dashboard')->with('success','Artist has successfully removed!');
     }
 }
